@@ -150,14 +150,15 @@ async function buildContext(userId, seasonStart) {
   // ===== 6. Заполненность контейнеров =====
   const containerUse = await pool.query(`
     SELECT c.name, c.type, c.width, c.height, c.cols, c.rows, z.px_per_cm,
-           COUNT(p.id) FILTER (WHERE p.status != 'done')::int AS plants_in
+           COUNT(p.id) FILTER (WHERE p.status != 'done')::int AS plants_in,
+           COUNT(p.id) FILTER (WHERE p.status = 'done')::int AS dead_in
     FROM containers c
     JOIN zones z ON z.id = c.zone_id
     LEFT JOIN plants p ON p.container_id = c.id AND p.user_id = $1
       AND p.created_at >= ${since}
     WHERE c.user_id = $1 AND c.created_at >= ${since}
     GROUP BY c.id, c.name, c.type, c.width, c.height, c.cols, c.rows, z.px_per_cm
-    ORDER BY plants_in ASC, c.name
+    ORDER BY plants_in ASC, dead_in DESC, c.name
   `, params);
 
   // ===== 7. Возраст партий =====
@@ -254,21 +255,27 @@ async function buildContext(userId, seasonStart) {
     lines.push(``);
   }
 
-  // Контейнеры: свободные и занятые
+  // Контейнеры: живые и погибшие
   if (containerUse.rows.length > 0) {
-    lines.push(`Контейнеры (сколько растений живёт):`);
+    lines.push(`Контейнеры (живые / погибшие):`);
     for (const r of containerUse.rows) {
       const cm = `${Math.round(r.width / r.px_per_cm)}×${Math.round(r.height / r.px_per_cm)} см`;
       const cap = r.type === 'tray' ? r.cols * r.rows : 1;
       const free = r.type === 'tray' ? Math.max(0, cap - r.plants_in) : null;
       const freeStr = free != null ? `, свободно ячеек: ${free}` : '';
+      const deadStr = r.dead_in > 0 ? ` / ⚠ ${r.dead_in} погибло` : ' / 0 погибло';
       lines.push(
-        `  «${r.name}» (${r.type}, ${cm}): ${r.plants_in} раст.${freeStr}`
+        `  «${r.name}» (${r.type}, ${cm}): ${r.plants_in} живых${deadStr}${freeStr}`
       );
     }
-    const empty = containerUse.rows.filter((r) => r.plants_in === 0);
-    if (empty.length > 0) {
-      lines.push(`  → Свободная тара для пересадки: ${empty.map((c) => `«${c.name}»`).join(', ')}`);
+    // Свободная тара без погибших — действительно свободна для пересадки
+    const emptyClean = containerUse.rows.filter((r) => r.plants_in === 0 && r.dead_in === 0);
+    if (emptyClean.length > 0) {
+      lines.push(`  → Чистая свободная тара для пересадки: ${emptyClean.map((c) => `«${c.name}»`).join(', ')}`);
+    }
+    const emptyWithDead = containerUse.rows.filter((r) => r.plants_in === 0 && r.dead_in > 0);
+    if (emptyWithDead.length > 0) {
+      lines.push(`  → ⚠ Тара где гибли растения (подозрение на плохой грунт/условия): ${emptyWithDead.map((c) => `«${c.name}» (${c.dead_in} погибших)`).join(', ')}`);
     }
     lines.push(``);
   }
