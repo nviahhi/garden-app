@@ -1,4 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import {
+  BarChart3,
+  FileDown,
+  Loader2,
+  RotateCcw,
+  Search,
+  Sparkles,
+  Sprout,
+} from 'lucide-react';
 import './App.css';
 import { GardenCanvas } from './components/GardenCanvas';
 import { ContainerList } from './components/ContainerList';
@@ -350,7 +359,8 @@ function App() {
             onClick={() => setSearchOpen(true)}
             title="Поиск растений (Cmd/Ctrl+K)"
           >
-            🔍 Поиск
+            <Search className="toolbar-icon" />
+            Поиск
           </button>
           <button
             className="btn btn-ghost"
@@ -358,37 +368,56 @@ function App() {
             disabled={exportingAll}
             title="Экспорт всех растений в PDF"
           >
-            {exportingAll ? '⏳ Формирую PDF...' : '📄 Экспорт'}
+            {exportingAll ? (
+              <Loader2 className="toolbar-icon is-spinning" />
+            ) : (
+              <FileDown className="toolbar-icon" />
+            )}
+            {exportingAll ? 'Формирую PDF…' : 'Экспорт'}
           </button>
           <button
             className="btn btn-ghost"
             onClick={() => setStatsOpen(true)}
             title="Статистика"
           >
-            📊 Статистика
+            <BarChart3 className="toolbar-icon" />
+            Статистика
           </button>
+
+          <span className="toolbar-separator" />
+
           <button
             className="btn btn-ghost"
             onClick={() => setNewSeasonOpen(true)}
             title="Начать новый сезон"
           >
-            🌱 Новый сезон
+            <Sprout className="toolbar-icon" />
+            Новый сезон
           </button>
+
+          <span className="toolbar-spacer" />
+
           <button
             className="btn btn-primary"
             onClick={() => setAiOpen(true)}
             title="Совет ИИ"
           >
-            🤖 Совет ИИ
+            <Sparkles className="toolbar-icon" />
+            Совет ИИ
           </button>
           {hasDemo && (
             <button
-              className="btn btn-ghost"
+              className="btn btn-ghost btn-muted"
               onClick={handleResetDemo}
               disabled={resettingDemo}
               title="Удалить демо-данные"
             >
-              {resettingDemo ? '⏳ Удаляю...' : '🔄 Сбросить демо'}
+              {resettingDemo ? (
+                <Loader2 className="toolbar-icon is-spinning" />
+              ) : (
+                <RotateCcw className="toolbar-icon" />
+              )}
+              {resettingDemo ? 'Удаляю…' : 'Сбросить демо'}
             </button>
           )}
         </div>

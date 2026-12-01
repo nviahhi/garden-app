@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { statsApi } from '../api/stats';
 import { useSeasonStore } from '../store/useSeasonStore';
+import { PlantStatusIcon } from './PlantStatusIcon';
 import {
   PLANT_STATUS_LABELS,
-  PLANT_STATUS_EMOJI,
   type Stats,
   type PlantStatus,
 } from '../types';
@@ -174,7 +174,11 @@ export function StatsDashboard({ onClose }: StatsDashboardProps) {
                           style={{ background: STATUS_COLORS[status] }}
                         />
                         <span className="status-legend-text">
-                          <span>{PLANT_STATUS_EMOJI[status]}</span>{' '}
+                          <PlantStatusIcon
+                            status={status}
+                            size={14}
+                            className="status-legend-icon"
+                          />
                           <span>{PLANT_STATUS_LABELS[status]}</span>
                         </span>
                         <strong>{count}</strong>
@@ -343,7 +347,8 @@ export function StatsDashboard({ onClose }: StatsDashboardProps) {
                                     }}
                                     title={PLANT_STATUS_LABELS[status]}
                                   >
-                                    {PLANT_STATUS_EMOJI[status]} {count}
+                                    <PlantStatusIcon status={status} size={12} />
+                                    {count}
                                   </span>
                                 );
                               })}

@@ -2,13 +2,21 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import {
   PLANT_STATUS_LABELS,
-  PLANT_STATUS_EMOJI,
   type Plant,
   type PlantStatus,
   type PlantEvent,
   type Zone,
   type Container,
 } from '../types';
+
+/** Цвета статусов для печати: достаточно тёмные, чтобы читались на бумаге */
+const STATUS_PRINT_COLORS: Record<PlantStatus, string> = {
+  sown: '#8d6e63',
+  growing: '#388e3c',
+  flowering: '#c2185b',
+  fruiting: '#ef6c00',
+  done: '#546e7a',
+};
 
 export interface ExportOptions {
   title: string;
@@ -104,7 +112,7 @@ function buildHtml(opts: ExportOptions): string {
             ${p.variety ? ` · ${escapeHtml(p.variety)}` : ''}
           </td>
           <td style="padding:${CELL_PADDING};text-align:center;vertical-align:top;white-space:nowrap;border:${CELL_BORDER};">
-            ${PLANT_STATUS_EMOJI[p.status]} ${PLANT_STATUS_LABELS[p.status]}
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${STATUS_PRINT_COLORS[p.status] ?? '#8b7355'};margin-right:6px;vertical-align:middle;"></span><span style="color:${STATUS_PRINT_COLORS[p.status] ?? '#8b7355'};vertical-align:middle;">${PLANT_STATUS_LABELS[p.status] ?? p.status}</span>
           </td>
           <td style="padding:${CELL_PADDING};text-align:center;vertical-align:top;white-space:nowrap;border:${CELL_BORDER};">
             ${formatDate(p.sowing_date)}

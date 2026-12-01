@@ -1,5 +1,6 @@
+import { Plus, Settings } from 'lucide-react';
 import { useZoneStore } from '../store/useZoneStore';
-import { ZONE_TYPE_EMOJI } from '../types';
+import { ZoneTypeIcon } from './ZoneTypeIcon';
 
 interface ZoneSwitcherProps {
   onSwitch: () => void;
@@ -20,20 +21,27 @@ export function ZoneSwitcher({ onSwitch, onCreate, onEdit }: ZoneSwitcherProps) 
 
   return (
     <div className="zone-switcher">
-      <div className="zone-tabs">
+      <div className="zone-tabs" role="tablist" aria-label="Зоны">
         {zones.map((zone) => (
           <button
             key={zone.id}
+            role="tab"
+            aria-selected={currentZone?.id === zone.id}
             className={`zone-tab ${currentZone?.id === zone.id ? 'is-active' : ''}`}
             onClick={() => handleSelect(zone.id)}
             title={zone.name}
           >
-            <span className="zone-tab-emoji">{ZONE_TYPE_EMOJI[zone.type]}</span>
+            <ZoneTypeIcon type={zone.type} className="zone-tab-icon" />
             <span className="zone-tab-name">{zone.name}</span>
           </button>
         ))}
-        <button className="zone-tab zone-tab-add" onClick={onCreate} title="Добавить зону">
-          +
+        <button
+          className="zone-tab zone-tab-add"
+          onClick={onCreate}
+          title="Добавить зону"
+          aria-label="Добавить зону"
+        >
+          <Plus className="zone-tab-icon" size={16} />
         </button>
       </div>
 
@@ -43,8 +51,8 @@ export function ZoneSwitcher({ onSwitch, onCreate, onEdit }: ZoneSwitcherProps) 
           onClick={onEdit}
           title="Редактировать текущую зону"
         >
-          <span className="zone-edit-btn-icon">⚙</span>
-          <span className="zone-edit-btn-label">Настройки зоны</span>
+          <Settings className="zone-edit-btn-icon" size={15} />
+          <span className="zone-edit-btn-label">Настройки</span>
         </button>
       )}
     </div>

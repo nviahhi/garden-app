@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CloudOff, LogOut, UserPlus } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { AuthModal } from './AuthModal';
 
@@ -21,14 +22,15 @@ export function GuestBanner({ onLogout }: GuestBannerProps) {
   return (
     <>
       <div className="guest-banner">
-        <span className="guest-banner-icon">💾</span>
+        <CloudOff className="guest-banner-icon" size={16} />
         <span className="guest-banner-text">
           Прогресс не сохранён. Создайте аккаунт, чтобы не потерять данные.
         </span>
         <button
-          className="guest-banner-btn"
+          className="guest-banner-save"
           onClick={() => setShowAuth(true)}
         >
+          <UserPlus size={14} />
           Сохранить прогресс
         </button>
         <button
@@ -36,7 +38,7 @@ export function GuestBanner({ onLogout }: GuestBannerProps) {
           onClick={handleLogout}
           title="Выйти и начать заново"
         >
-          Выйти
+          <LogOut size={14} />
         </button>
       </div>
 

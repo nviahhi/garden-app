@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BarChart3, Loader2, NotebookPen, Rows3, Sparkles, Sprout, type LucideIcon } from 'lucide-react';
 import { AuthModal } from './AuthModal';
 import { useAuthStore } from '../store/useAuthStore';
 
@@ -6,6 +7,35 @@ interface WelcomeScreenProps {
   onStart: () => void;
   onDemo: () => Promise<void>;
 }
+
+interface Feature {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+}
+
+const FEATURES: Feature[] = [
+  {
+    icon: Rows3,
+    title: 'Стеллаж, подоконник, огород',
+    text: 'Разные зоны со своим масштабом, полками и контейнерами',
+  },
+  {
+    icon: Sprout,
+    title: 'Каждое растение под контролем',
+    text: 'Сквозной номер, история статусов и пересадок, фотографии роста',
+  },
+  {
+    icon: BarChart3,
+    title: 'Статистика и экспорт',
+    text: 'Всхожесть по сортам, распределение по статусам, поиск и PDF-отчёты',
+  },
+  {
+    icon: NotebookPen,
+    title: 'Заметки и наблюдения',
+    text: 'Фиксируйте, что растёт лучше, что болеет, что стоит повторить в следующем сезоне',
+  },
+];
 
 export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
   const ensureGuest = useAuthStore((s) => s.ensureGuest);
@@ -45,7 +75,9 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
   return (
     <div className="welcome">
       <div className="welcome-content">
-        <div className="welcome-icon">🌱</div>
+        <div className="welcome-icon" aria-hidden="true">
+          <Sprout size={36} strokeWidth={1.75} />
+        </div>
         <h1>Журнал рассады</h1>
         <p className="welcome-subtitle">
           Личный учёт растений — от семечка до урожая. Создавайте зоны,
@@ -54,46 +86,17 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
         </p>
 
         <div className="welcome-features">
-          <div className="welcome-feature">
-            <span className="welcome-feature-icon">🗄️</span>
-            <div>
-              <strong>Стеллаж, подоконник, огород</strong>
-              <p>Разные зоны со своим масштабом, полками и контейнерами</p>
+          {FEATURES.map(({ icon: Icon, title, text }) => (
+            <div className="welcome-feature" key={title}>
+              <span className="welcome-feature-icon" aria-hidden="true">
+                <Icon size={18} />
+              </span>
+              <div>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </div>
             </div>
-          </div>
-
-          <div className="welcome-feature">
-            <span className="welcome-feature-icon">🌱</span>
-            <div>
-              <strong>Каждое растение под контролем</strong>
-              <p>
-                Сквозной номер, история статусов и пересадок,
-                фотографии роста
-              </p>
-            </div>
-          </div>
-
-          <div className="welcome-feature">
-            <span className="welcome-feature-icon">📊</span>
-            <div>
-              <strong>Статистика и экспорт</strong>
-              <p>
-                Всхожесть по сортам, распределение по статусам,
-                поиск и PDF-отчёты
-              </p>
-            </div>
-          </div>
-
-          <div className="welcome-feature">
-            <span className="welcome-feature-icon">✍️</span>
-            <div>
-              <strong>Заметки и наблюдения</strong>
-              <p>
-                Фиксируйте, что растёт лучше, что болеет, что стоит
-                повторить в следующем сезоне
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
 
         <div className="welcome-actions">
@@ -102,13 +105,18 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
             onClick={handleStart}
             disabled={busy}
           >
-            <span className="welcome-btn-title">
-              {loading === 'start'
-                ? '⏳ Создаю сессию...'
-                : 'Начать со своих данных'}
+            <span className="welcome-btn-icon" aria-hidden="true">
+              {loading === 'start' ? <Loader2 size={20} className="is-spinning" /> : <Sprout size={20} />}
             </span>
-            <span className="welcome-btn-hint">
-              Создайте первую зону и контейнеры
+            <span className="welcome-btn-text">
+              <span className="welcome-btn-title">
+                {loading === 'start'
+                  ? 'Создаю сессию…'
+                  : 'Начать со своих данных'}
+              </span>
+              <span className="welcome-btn-hint">
+                Создайте первую зону и контейнеры
+              </span>
             </span>
           </button>
 
@@ -117,13 +125,18 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
             onClick={handleDemo}
             disabled={busy}
           >
-            <span className="welcome-btn-title">
-              {loading === 'demo'
-                ? '⏳ Загружаю демо...'
-                : '✨ Посмотреть на демо-данныe'}
+            <span className="welcome-btn-icon" aria-hidden="true">
+              {loading === 'demo' ? <Loader2 size={20} className="is-spinning" /> : <Sparkles size={20} />}
             </span>
-            <span className="welcome-btn-hint">
-              3 зоны, 7 контейнеров, готовые растения
+            <span className="welcome-btn-text">
+              <span className="welcome-btn-title">
+                {loading === 'demo'
+                  ? 'Загружаю демо…'
+                  : 'Посмотреть на демо-данные'}
+              </span>
+              <span className="welcome-btn-hint">
+                3 зоны, 7 контейнеров, готовые растения
+              </span>
             </span>
           </button>
         </div>

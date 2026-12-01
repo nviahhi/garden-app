@@ -1,13 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useZoneStore } from '../store/useZoneStore';
 import { zonesApi } from '../api/zones';
-import {
-  ZONE_TYPE_LABELS,
-  ZONE_TYPE_EMOJI,
-  ZONE_TYPE_DESCRIPTIONS,
-  ZONE_DEFAULTS,
-  type ZoneType,
-} from '../types';
+import { ZONE_TYPE_LABELS, ZONE_TYPE_DESCRIPTIONS, ZONE_DEFAULTS, type ZoneType } from '../types';
+import { ZoneTypeIcon } from './ZoneTypeIcon';
 
 interface ZoneModalProps {
   mode: 'create' | 'edit';
@@ -117,7 +112,7 @@ export function ZoneModal({ mode, zoneId, onClose }: ZoneModalProps) {
                   className={`zone-type-btn ${type === t ? 'is-active' : ''}`}
                   onClick={() => handleTypeChange(t)}
                 >
-                  <span className="zone-type-emoji">{ZONE_TYPE_EMOJI[t]}</span>
+                  <ZoneTypeIcon type={t} size={22} className="zone-type-icon" />
                   <span className="zone-type-label">{ZONE_TYPE_LABELS[t]}</span>
                   <span className="zone-type-desc">{ZONE_TYPE_DESCRIPTIONS[t]}</span>
                 </button>

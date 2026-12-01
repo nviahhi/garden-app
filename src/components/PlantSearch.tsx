@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Search } from 'lucide-react';
 import { useBatchStore } from '../store/useBatchStore';
 import { useContainerStore } from '../store/useContainerStore';
 import { useZoneStore } from '../store/useZoneStore';
+import { PlantStatusIcon } from './PlantStatusIcon';
 import {
   PLANT_STATUS_LABELS,
-  PLANT_STATUS_EMOJI,
   type Plant,
 } from '../types';
 
@@ -112,7 +113,7 @@ export function PlantSearch({ onClose, onSelect }: PlantSearchProps) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="search-modal" onClick={(e) => e.stopPropagation()}>
         <div className="search-header">
-          <span className="search-icon">🔍</span>
+          <Search className="search-icon" size={18} />
           <input
             ref={inputRef}
             type="text"
@@ -150,7 +151,11 @@ export function PlantSearch({ onClose, onSelect }: PlantSearchProps) {
                     {plant.variety && ` · ${plant.variety}`}
                   </span>
                   <span className="search-result-status">
-                    {PLANT_STATUS_EMOJI[plant.status]}{' '}
+                    <PlantStatusIcon
+                      status={plant.status}
+                      size={13}
+                      className="search-result-status-icon"
+                    />
                     {PLANT_STATUS_LABELS[plant.status]}
                   </span>
                 </div>

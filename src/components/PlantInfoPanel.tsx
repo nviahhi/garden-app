@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useBatchStore } from '../store/useBatchStore';
 import { useContainerStore } from '../store/useContainerStore';
+import { PlantStatusIcon } from './PlantStatusIcon';
 import {
   PLANT_STATUS_LABELS,
-  PLANT_STATUS_EMOJI,
   type Plant,
   type PlantStatus,
   type Batch,
@@ -113,8 +113,8 @@ export function PlantInfoPanel({
 
         <div className="batch-card-row">
           <span className="batch-label">Статус:</span>
-          <span>
-            {PLANT_STATUS_EMOJI[currentPlant.status]}{' '}
+          <span className="status-badge-inline">
+            <PlantStatusIcon status={currentPlant.status} size={14} />
             {PLANT_STATUS_LABELS[currentPlant.status] ?? currentPlant.status}
           </span>
         </div>
@@ -156,7 +156,7 @@ export function PlantInfoPanel({
               disabled={currentPlant.status === s}
               title={PLANT_STATUS_LABELS[s]}
             >
-              <span className="status-btn-emoji">{PLANT_STATUS_EMOJI[s]}</span>
+              <PlantStatusIcon status={s} size={22} className="status-btn-icon" />
               <span className="status-btn-label">{PLANT_STATUS_LABELS[s]}</span>
             </button>
           ))}
@@ -218,10 +218,10 @@ export function PlantInfoPanel({
 
                 {e.event_type === 'status_change' && e.from_status && e.to_status && (
                   <div className="plant-event-detail">
-                    {PLANT_STATUS_EMOJI[e.from_status as PlantStatus] ?? ''}{' '}
+                    <PlantStatusIcon status={e.from_status as PlantStatus} size={13} />
                     {PLANT_STATUS_LABELS[e.from_status as PlantStatus] ?? e.from_status}
                     {' → '}
-                    {PLANT_STATUS_EMOJI[e.to_status as PlantStatus] ?? ''}{' '}
+                    <PlantStatusIcon status={e.to_status as PlantStatus} size={13} />
                     {PLANT_STATUS_LABELS[e.to_status as PlantStatus] ?? e.to_status}
                   </div>
                 )}

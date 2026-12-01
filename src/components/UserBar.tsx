@@ -1,3 +1,4 @@
+import { LogOut, Mail } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 
 interface UserBarProps {
@@ -12,15 +13,20 @@ export function UserBar({ onLogout }: UserBarProps) {
 
   return (
     <div className="user-bar">
-      <span className="user-bar-icon">👤</span>
-      <span className="user-bar-email" title={user.email}>
-        {user.email}
-      </span>
+      <div className="user-bar-identity">
+        <span className="user-bar-avatar" aria-hidden="true">
+          <Mail size={14} />
+        </span>
+        <span className="user-bar-email" title={user.email}>
+          {user.email}
+        </span>
+      </div>
       <button
         className="user-bar-logout"
         onClick={onLogout}
         title="Выйти из аккаунта"
       >
+        <LogOut size={14} />
         Выйти
       </button>
     </div>

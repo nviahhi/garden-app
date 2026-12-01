@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Loader2, ScanSearch } from 'lucide-react';
 import { aiApi, type AiHistoryItem } from '../api/ai';
 
 interface AiAdvisorModalProps {
@@ -129,7 +130,7 @@ export function AiAdvisorModal({ onClose }: AiAdvisorModalProps) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal ai-modal" onClick={(e) => e.stopPropagation()}>
         <div className="panel-header">
-          <h3>🤖 Совет ИИ</h3>
+          <h3>Совет ИИ</h3>
           <button className="btn-icon" onClick={onClose} aria-label="Закрыть">×</button>
         </div>
 
@@ -159,11 +160,16 @@ export function AiAdvisorModal({ onClose }: AiAdvisorModalProps) {
                   статусы и даст рекомендации.
                 </p>
                 <button
-                  className="btn btn-primary btn-block"
+                  className="btn btn-primary btn-block ai-analyze-btn"
                   onClick={handleAnalyze}
                   disabled={analyzing}
                 >
-                  {analyzing ? '⏳ Анализирую...' : '🔍 Проанализировать сад'}
+                  {analyzing ? (
+                    <Loader2 className="btn-icon-inline is-spinning" />
+                  ) : (
+                    <ScanSearch className="btn-icon-inline" />
+                  )}
+                  {analyzing ? 'Анализирую…' : 'Проанализировать сад'}
                 </button>
               </div>
             )}

@@ -56,12 +56,6 @@ export const ZONE_TYPE_LABELS: Record<ZoneType, string> = {
   garden: 'Огород',
 };
 
-export const ZONE_TYPE_EMOJI: Record<ZoneType, string> = {
-  shelf: '🗄️',
-  surface: '🪟',
-  garden: '🌾',
-};
-
 export const ZONE_TYPE_DESCRIPTIONS: Record<ZoneType, string> = {
   shelf: 'Полки для горшков и кассет',
   surface: 'Подоконник, стол, балкон',
@@ -148,14 +142,6 @@ export const PLANT_STATUS_LABELS: Record<PlantStatus, string> = {
   flowering: 'Цветёт',
   fruiting: 'Плодоносит',
   done: 'Завершено',
-};
-
-export const PLANT_STATUS_EMOJI: Record<PlantStatus, string> = {
-  sown: '🌰',
-  growing: '🌱',
-  flowering: '🌸',
-  fruiting: '🍅',
-  done: '✅',
 };
 
 export const PLANT_STATUS_COLORS: Record<PlantStatus, string> = {
