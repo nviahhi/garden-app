@@ -1,8 +1,16 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
+// Прод (Layero): LAYERO_DATABASE_URL. Локально: DATABASE_URL из .env.
+const connectionString = process.env.LAYERO_DATABASE_URL || process.env.DATABASE_URL;
+
+if (!connectionString) {
+  console.error('❌ Не задана строка подключения: ни LAYERO_DATABASE_URL, ни DATABASE_URL');
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString,
 });
 
 pool.query('SELECT NOW()', (err, res) => {
