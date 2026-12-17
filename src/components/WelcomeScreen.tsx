@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, Loader2, NotebookPen, Rows3, Sparkles, Sprout, type LucideIcon } from 'lucide-react';
+import { BarChart3, Loader2, NotebookPen, Rows3, ScanSearch, Sparkles, Sprout, type LucideIcon } from 'lucide-react';
 import { AuthModal } from './AuthModal';
 import { useAuthStore } from '../store/useAuthStore';
 
@@ -34,6 +34,11 @@ const FEATURES: Feature[] = [
     icon: NotebookPen,
     title: 'Заметки и наблюдения',
     text: 'Фиксируйте, что растёт лучше, что болеет, что стоит повторить в следующем сезоне',
+  },
+  {
+    icon: ScanSearch,
+    title: 'Советы ИИ',
+    text: 'ИИ разберёт состояние сада и подскажет, когда поливать, чем подкормить и что сажать дальше',
   },
 ];
 
