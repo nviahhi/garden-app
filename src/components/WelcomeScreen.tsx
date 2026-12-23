@@ -90,43 +90,9 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
           пересадок и получайте статистику по сезону.
         </p>
 
-        <div className="welcome-features">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
-            <div className="welcome-feature" key={title}>
-              <span className="welcome-feature-icon" aria-hidden="true">
-                <Icon size={18} />
-              </span>
-              <div>
-                <strong>{title}</strong>
-                <p>{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
         <div className="welcome-actions">
           <button
             className="welcome-btn welcome-btn-primary"
-            onClick={handleStart}
-            disabled={busy}
-          >
-            <span className="welcome-btn-icon" aria-hidden="true">
-              {loading === 'start' ? <Loader2 size={20} className="is-spinning" /> : <Sprout size={20} />}
-            </span>
-            <span className="welcome-btn-text">
-              <span className="welcome-btn-title">
-                {loading === 'start'
-                  ? 'Создаю сессию…'
-                  : 'Начать со своих данных'}
-              </span>
-              <span className="welcome-btn-hint">
-                Создайте первую зону и контейнеры
-              </span>
-            </span>
-          </button>
-
-          <button
-            className="welcome-btn welcome-btn-secondary"
             onClick={handleDemo}
             disabled={busy}
           >
@@ -144,6 +110,40 @@ export function WelcomeScreen({ onStart, onDemo }: WelcomeScreenProps) {
               </span>
             </span>
           </button>
+
+          <button
+            className="welcome-btn welcome-btn-secondary"
+            onClick={handleStart}
+            disabled={busy}
+          >
+            <span className="welcome-btn-icon" aria-hidden="true">
+              {loading === 'start' ? <Loader2 size={20} className="is-spinning" /> : <Sprout size={20} />}
+            </span>
+            <span className="welcome-btn-text">
+              <span className="welcome-btn-title">
+                {loading === 'start'
+                  ? 'Создаю сессию…'
+                  : 'Начать со своих данных'}
+              </span>
+              <span className="welcome-btn-hint">
+                Создайте первую зону и контейнеры
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div className="welcome-features">
+          {FEATURES.map(({ icon: Icon, title, text }) => (
+            <div className="welcome-feature" key={title}>
+              <span className="welcome-feature-icon" aria-hidden="true">
+                <Icon size={18} />
+              </span>
+              <div>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </div>
+            </div>
+          ))}
         </div>
 
         {error && <div className="form-error">{error}</div>}
